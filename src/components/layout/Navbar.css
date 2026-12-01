@@ -1,0 +1,44 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.navbar-logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #171717;
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navbar-links a {
+  color: #404040;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: #999999;
+}
+
+.navbar-links .register-btn {
+  background-color: #171717;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+
+.navbar-links .register-btn:hover {
+  background-color: #404040;
+}
