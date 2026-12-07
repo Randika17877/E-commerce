@@ -1,5 +1,7 @@
 
 import { Link } from "react-router";
+import ProductCard from "../../components/products/productCard";
+import { products } from "../../data/products";
 import "./Home.css";
 
 const categories = [
@@ -12,121 +14,99 @@ const categories = [
   {
     id: 2,
     name: "Fashion",
-    description: "Discover your personal style",
+    description: "Style that speaks for you",
     symbol: "✳",
   },
   {
     id: 3,
     name: "Accessories",
-    description: "The finishing touches",
+    description: "Complete your everyday look",
     symbol: "◇",
   },
 ];
 
-const featuredProducts = [
-  {
-    id: 1,
-    name: "Wireless Headphones",
-    category: "Electronics",
-    price: 12500,
-    image:
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700",
-    label: "Popular",
-  },
-  {
-    id: 2,
-    name: "Classic Wristwatch",
-    category: "Accessories",
-    price: 8900,
-    image:
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",
-    label: "New",
-  },
-  {
-    id: 3,
-    name: "Casual Sneakers",
-    category: "Fashion",
-    price: 10500,
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
-    label: "Popular",
-  },
-  {
-    id: 4,
-    name: "Minimal Backpack",
-    category: "Accessories",
-    price: 6500,
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700",
-    label: "New",
-  },
-];
-
 function Home() {
+  const featuredProducts = products.slice(0, 4);
+
   return (
     <main className="home-page">
-      {/* Hero Section */}
-      <section className="hero">
+
+      {/* Announcement */}
+      <div className="announcement-bar">
+        Discover something new. Explore our latest collection.
+        <Link to="/products">Shop now →</Link>
+      </div>
+
+      {/* Hero */}
+      <section className="home-hero">
         <div className="hero-content">
-          <span className="hero-eyebrow">
-            DISCOVER YOUR NEXT FAVOURITE
+          <span className="home-eyebrow">
+            YOUR EVERYDAY SHOPPING DESTINATION
           </span>
 
           <h1>
-            Shopping made
+            Find what you love.
             <br />
-            <span>simple.</span>
+            <span>Love what you find.</span>
           </h1>
 
           <p>
-            Discover products you'll love. Explore our collection
-            of everyday essentials, technology and accessories.
+            Explore a carefully selected collection of technology,
+            fashion and everyday essentials. Great finds are just
+            a few clicks away.
           </p>
 
           <div className="hero-actions">
-            <Link to="/products" className="hero-button">
-              Explore Collection <span>→</span>
+            <Link to="/products" className="primary-button">
+              Shop collection <span>→</span>
             </Link>
 
-            <a href="#categories" className="hero-secondary-link">
-              Browse categories
-            </a>
+            <Link to="/products" className="text-button">
+              Explore products
+            </Link>
+          </div>
+
+          <div className="hero-note">
+            <span>✦</span>
+            Discover products for your everyday life
           </div>
         </div>
 
-        <div className="hero-visual">
-          <div className="hero-decoration hero-decoration-one" />
-          <div className="hero-decoration hero-decoration-two" />
+        <div className="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200"
+            alt="Modern shopping and retail collection"
+          />
 
-          <div className="hero-message">
-            <span>THE EVERYDAY EDIT</span>
-            <h2>Find your<br />new essentials.</h2>
-            <p>Thoughtfully selected. Made for you.</p>
+          <div className="hero-image-caption">
+            <span>THE NEW COLLECTION</span>
+            <strong>Everyday essentials, redefined.</strong>
           </div>
         </div>
       </section>
 
-      {/* Categories Section */}
-      <section className="home-section" id="categories">
-        <div className="section-heading">
+      {/* Categories */}
+      <section className="home-section">
+        <div className="home-section-heading">
           <div>
-            <span className="section-eyebrow">EXPLORE</span>
-            <h2>Shop by category</h2>
+            <span className="home-eyebrow">FIND YOUR INTEREST</span>
+            <h2>Explore categories</h2>
+            <p>Discover something for every part of your life.</p>
           </div>
 
-          <Link to="/products" className="section-link">
-            View all <span>→</span>
+          <Link to="/products" className="view-all-link">
+            All products →
           </Link>
         </div>
 
-        <div className="category-grid">
+        <div className="home-category-grid">
           {categories.map((category) => (
             <Link
               to="/products"
-              className="category-card"
+              className="home-category-card"
               key={category.id}
             >
-              <span className="category-symbol">
+              <span className="home-category-symbol">
                 {category.symbol}
               </span>
 
@@ -135,72 +115,93 @@ function Home() {
                 <p>{category.description}</p>
               </div>
 
-              <span className="category-arrow">↗</span>
+              <span className="category-card-arrow">↗</span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* Featured Products Section */}
-      <section className="home-section featured-section" id="featured">
-        <div className="section-heading">
+      {/* Featured Products */}
+      <section className="home-section featured-section">
+        <div className="home-section-heading">
           <div>
-            <span className="section-eyebrow">OUR SELECTION</span>
+            <span className="home-eyebrow">HANDPICKED FOR YOU</span>
             <h2>Featured products</h2>
+            <p>Some of our favourite picks, all in one place.</p>
           </div>
 
-          <Link to="/products" className="section-link">
-            View all products <span>→</span>
+          <Link to="/products" className="view-all-link">
+            View all products →
           </Link>
         </div>
 
-        <div className="product-grid">
+        <div className="home-product-grid">
           {featuredProducts.map((product) => (
-            <article className="product-card" key={product.id}>
-              <div className="product-image-wrapper">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="product-image"
-                  loading="lazy"
-                />
-
-                <span className="product-label">
-                  {product.label}
-                </span>
-              </div>
-
-              <div className="product-information">
-                <span className="product-category">
-                  {product.category}
-                </span>
-
-                <h3>{product.name}</h3>
-
-                <p className="product-price">
-                  LKR {product.price.toLocaleString("en-LK")}
-                </p>
-              </div>
-            </article>
+            <ProductCard
+              key={product.id}
+              product={product}
+            />
           ))}
         </div>
       </section>
 
-      {/* Promotional Section */}
-      <section className="promotion-section">
-        <div>
-          <span className="section-eyebrow">A BETTER WAY TO SHOP</span>
-          <h2>Good finds.<br />Great everyday prices.</h2>
+      {/* Promotion */}
+      <section className="home-promotion">
+        <div className="promotion-content">
+          <span className="home-eyebrow">
+            YOUR NEXT GREAT FIND
+          </span>
+
+          <h2>
+            Better choices.
+            <br />
+            Everyday value.
+          </h2>
+
           <p>
-            Explore our collection and discover something
-            worth adding to your everyday life.
+            From useful technology to everyday essentials,
+            discover products that make life a little better.
           </p>
+
+          <Link to="/products" className="promotion-button">
+            Start shopping →
+          </Link>
         </div>
 
-        <Link to="/products" className="promotion-button">
-          Start exploring <span>→</span>
-        </Link>
+        <div className="promotion-decoration">
+          <span>SHOP</span>
+          <strong>MORE.</strong>
+          <span>LIVE BETTER.</span>
+        </div>
       </section>
+
+      {/* Shopping Benefits */}
+      <section className="home-benefits">
+        <div className="benefit-item">
+          <span>01</span>
+          <div>
+            <h3>Carefully selected</h3>
+            <p>Products worth discovering.</p>
+          </div>
+        </div>
+
+        <div className="benefit-item">
+          <span>02</span>
+          <div>
+            <h3>Simple shopping</h3>
+            <p>A clean and easy shopping experience.</p>
+          </div>
+        </div>
+
+        <div className="benefit-item">
+          <span>03</span>
+          <div>
+            <h3>Everyday essentials</h3>
+            <p>Find useful things in one place.</p>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 }

@@ -1,0 +1,262 @@
+.products-page {
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 50px 24px 80px;
+}
+
+.products-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.products-heading {
+  margin-bottom: 35px;
+}
+
+.products-breadcrumb {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.products-breadcrumb a {
+  color: #555;
+  text-decoration: none;
+}
+
+.products-heading h1 {
+  font-size: 36px;
+  margin: 0 0 10px;
+  color: #171717;
+}
+
+.products-heading > div > p:last-child {
+  color: #777;
+  margin: 0;
+}
+
+/* Toolbar */
+
+.products-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 200px 220px;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.products-toolbar input,
+.products-toolbar select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  outline: none;
+}
+
+.products-toolbar input:focus,
+.products-toolbar select:focus {
+  border-color: #171717;
+}
+
+/* Results */
+
+.products-results {
+  margin-bottom: 20px;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Product grid */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px 20px;
+}
+
+.product-card {
+  overflow: hidden;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.product-image-link {
+  display: block;
+  text-decoration: none;
+}
+
+.product-image {
+  position: relative;
+  height: 220px;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.product-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  background: #171717;
+  color: white;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+/* Product information */
+
+.product-info {
+  padding: 16px;
+}
+
+.product-category {
+  color: #888;
+  font-size: 12px;
+}
+
+.product-info h2 {
+  font-size: 16px;
+  color: #171717;
+  margin: 8px 0;
+}
+
+.product-description {
+  min-height: 38px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.product-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.product-card-bottom strong {
+  font-size: 15px;
+  color: #171717;
+}
+
+.view-product-btn {
+  padding: 8px 13px;
+  background: #171717;
+  color: white;
+  border-radius: 5px;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.view-product-btn:hover {
+  background: #444;
+}
+
+/* Empty state */
+
+.no-products {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.no-products h2 {
+  color: #171717;
+}
+
+.no-products p {
+  color: #777;
+}
+
+.no-products button {
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: #171717;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .products-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .products-toolbar input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .products-page {
+    padding: 30px 16px 60px;
+  }
+
+  .products-heading h1 {
+    font-size: 29px;
+  }
+
+  .products-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .products-toolbar input {
+    grid-column: auto;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 12px;
+  }
+
+  .product-image {
+    height: 160px;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-info h2 {
+    font-size: 14px;
+  }
+
+  .product-description {
+    font-size: 11px;
+  }
+
+  .product-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
