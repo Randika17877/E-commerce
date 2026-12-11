@@ -1,113 +1,49 @@
+
 .signin-container {
-  min-height: calc(100vh - 70px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
-  background-color: #fafafa;
+  width: 100%;
 }
 
 .signin-card {
+  box-sizing: border-box;
+}
+
+.signin-card form {
   width: 100%;
-  max-width: 420px;
-  padding: 36px;
-  background-color: #ffffff;
-  border: 1px solid #eeeeee;
-  border-radius: 12px;
-}
-
-.signin-card h1 {
-  margin: 0;
-  color: #171717;
-  font-size: 28px;
-  text-align: center;
-}
-
-.signin-subtitle {
-  margin: 10px 0 30px;
-  color: #737373;
-  font-size: 14px;
-  text-align: center;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  color: #404040;
-  font-size: 14px;
-  font-weight: 500;
 }
 
 .form-group input {
-  padding: 13px 14px;
-  border: 1px solid #d4d4d4;
-  border-radius: 6px;
-  font-size: 14px;
-  outline: none;
-}
-
-.form-group input:focus {
-  border-color: #171717;
-}
-
-.signin-options {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin: 5px 0 24px;
-  font-size: 12px;
-}
-
-.remember-me {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #525252;
-}
-
-.signin-options a,
-.register-prompt a {
-  color: #171717;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.signin-button {
+  box-sizing: border-box;
   width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 6px;
-  background-color: #171717;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
 }
 
-.signin-button:hover {
-  background-color: #404040;
+.signin-options input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  accent-color: #171717;
 }
 
-.register-prompt {
-  margin-top: 24px;
-  color: #737373;
+.signin-error {
+  margin: 0 0 16px;
+  color: #dc2626;
   font-size: 13px;
-  text-align: center;
 }
 
-@media (max-width: 480px) {
-  .signin-card {
-    padding: 26px 20px;
-  }
+.signin-success {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 13px;
+  line-height: 1.5;
+}
 
-  .signin-card h1 {
-    font-size: 24px;
-  }
+.signin-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.signin-options a:hover,
+.register-prompt a:hover {
+  text-decoration: underline;
 }

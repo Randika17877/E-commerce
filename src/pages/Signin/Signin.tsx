@@ -1,53 +1,94 @@
-import { Link } from "react-router";
-import "./Signin.css";
+
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "../../context/AuthContext";
+import "./SignIn.css";
 
 function SignIn() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+
+    setLoading(true);
+    setError("");
+
+    try {
+      await login({ username, password });
+
+      // Redirect to Home after successful login
+      navigate("/", { replace: true });
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <main className="signin-container">
       <div className="signin-card">
-        <h1>Welcome back</h1>
+        <h1>Welcome Back</h1>
+
         <p className="signin-subtitle">
-          Sign in to continue shopping.
+          Sign in to your account to continue shopping.
         </p>
 
-        <form>
+        <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="email">Email address</label>
+            <label htmlFor="username">Username</label>
             <input
-              type="email"
-              id="email"
-              placeholder="you@example.com"
+              id="username"
+              type="text"
+              placeholder="Enter your username"
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+              required
             />
           </div>
 
           <div className="form-group">
             <label htmlFor="password">Password</label>
             <input
-              type="password"
               id="password"
+              type="password"
               placeholder="Enter your password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
             />
           </div>
 
-          <div className="signin-options">
-            <label className="remember-me">
-              <input type="checkbox" />
-              Remember me
-            </label>
+          {error && (
+            <p className="signin-error" role="alert">
+              {error}
+            </p>
+          )}
 
-            <Link to="/forgot-password">
-              Forgot password?
-            </Link>
-          </div>
-
-          <button type="submit" className="signin-button">
-            Sign In
+          <button
+            type="submit"
+            className="signin-button"
+            disabled={loading}
+          >
+            {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
         <p className="register-prompt">
           Don't have an account?{" "}
-          <Link to="/register">Create account</Link>
+          <Link to="/register">Create an account</Link>
         </p>
       </div>
     </main>

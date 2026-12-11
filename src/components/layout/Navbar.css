@@ -42,3 +42,39 @@
 .navbar-links .register-btn:hover {
   background-color: #404040;
 }
+
+
+.navbar-user,
+.navbar-profile,
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.navbar-profile {
+  color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navbar-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.navbar-logout {
+  padding: 9px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  color: #171717;
+  cursor: pointer;
+}
+
+.navbar-logout:hover {
+  background: #f5f5f5;
+}
