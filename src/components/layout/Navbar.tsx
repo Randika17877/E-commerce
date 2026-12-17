@@ -1,10 +1,15 @@
 import "./Navbar.css";
-import { Link, useNavigate } from "react-router";
-import { useAuth } from "../../context/AuthContext";
+import { Link } from "react-router";
+import {
+  Show,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+  useUser,
+} from "@clerk/react";
 
 function Navbar() {
-  const { user, isAuthenticated, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user, isLoaded } = useUser();
 
   return (
     <header className="navbar">
@@ -14,38 +19,31 @@ function Navbar() {
 
       <nav className="navbar-links">
         <Link to="/">Home</Link>
-        {isAuthenticated && user ? (
-          <div className="navbar-user">
-            <Link to="/profile" className="navbar-profile">
-              <img
-                src={user.image}
-                alt={user.firstName}
-                className="navbar-avatar"
-              />
-              <span>
-                {user.firstName} {user.lastName}
-              </span>
-            </Link>
+        <Link to="/products">Products</Link>
+        <Link to="/cart">Cart</Link>
 
-            <button
-              type="button"
-              className="navbar-logout"
-              onClick={() => {
-                logout();
-                navigate("/");
-              }}
-            >
-              Sign Out
-            </button>
-          </div>
-        ) : (
-          <div className="navbar-auth">
-            <Link to="/login">Sign In</Link>
-            <Link to="/register" className="register-btn">
-              Register
-            </Link>
-          </div>
-        )}
+        <div className="navbar-auth">
+          {!isLoaded ? null : (
+            <>
+              <Show when="signed-out">
+                <SignInButton mode="redirect">
+                  <button type="button">Sign In</button>
+                </SignInButton>
+
+                <SignUpButton mode="redirect">
+                  <button type="button">Register</button>
+                </SignUpButton>
+              </Show>
+
+              <Show when="signed-in">
+                <div className="navbar-user">
+                  <span>Hello, {user?.firstName || "Customer"}</span>
+                  <UserButton />
+                </div>
+              </Show>
+            </>
+          )}
+        </div>
       </nav>
     </header>
   );

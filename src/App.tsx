@@ -16,8 +16,8 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/login" element={<SignIn />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/login/*" element={<SignIn />} />
+        <Route path="/register/*" element={<Register />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={<SingleProductView />} /> 
         <Route path="/cart" element={<Cart />} />
